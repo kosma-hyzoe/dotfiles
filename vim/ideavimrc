@@ -1,65 +1,26 @@
+"""""""""""""""""""""""""""""""" SETTINGS """"""""""""""""""""""""""""""""""""""
 " Indentation
-set tabstop=4
-set softtabstop=4
-set shiftwidth=4
-set expandtab
-set smartindent
 set breakindent
 set textwidth=80
 
 " Interface
-set colorcolumn=81
+set colorcolumn=80,100,120
 set nocursorline
 set mouse=a
 set smartcase
 set nonumber
 set ignorecase
-set splitbelow
-set splitright
 set nowrap
 set scrolloff=5
-set conceallevel=0
-
-" Spelling
-set wildmode=longest,list,full
-set spelllang=en_us
-set spell
-set spellsuggest=best,9
-
-" Timing
-set updatetime=250
-set updatetime=350
 
 " Neovim defaults
-set nocompatible
 set autoindent
 set showcmd
-set autoread
-set backspace=indent,eol,start
-set belloff=all
-set encoding=utf-8
-set ruler
-set ttimeoutlen=50
 set hlsearch
 set incsearch
 set history=10000
-set formatoptions=tcqj
 
-
-
-" Retain cursor position
-autocmd BufReadPost *
-     \ if line("'\"") > 0 && line("'\"") <= line("$") |
-     \   exe "normal! g`\"" |
-     \ endif
-
-" Delete all trailing white-space
-autocmd BufWritePre * let currPos = getpos(".")
-autocmd BufWritePre * %s/\s\+$//e
-autocmd BufWritePre * cal cursor(currPos[1], currPos[2])
-
-"""""""""""""""""""""""""""""""""""" REMAPS """""""""""""""""""""""""""""""""""""
-
+"""""""""""""""""""""""""""""""""""" REMAPS """"""""""""""""""""""""""""""""""""
 " Quick replace
 nmap Q :%s//g<Left><Left>
 
@@ -103,7 +64,7 @@ vnoremap <c-x> "+d
 nnoremap <c-a> <Nop>
 map <c-a> ggVG
 
-nnoremap <c-i> <c-v>
+" nnoremap <c-i> <c-v>
 nnoremap <c-e> ge
 
 " Leader remaps
@@ -123,10 +84,8 @@ nnoremap <leader>cx :!chmod +x %<CR>
 nnoremap <leader>di :w !diff % -<CR>
 
 " Close buffer
-nmap <leader>cb :bp<bar>sp<bar>bn<bar>bd<CR>
+nmap <leadset formatoptions+=ter>cb :bp<bar>sp<bar>bn<bar>bd<CR>
 
-" Exit terminal mode
-tmap <esc><esc> <c-\><c-n>
 
 " Change indent width, use tabs for t8
 nnoremap <leader>t2 :set tabstop=2 softtabstop=2 shiftwidth=2 expandtab<CR>
@@ -156,8 +115,6 @@ Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-surround'
 set NERDTree
 set ideajoin
-set quickscope
-clipboard+=ideaput
 
 
 map <a-k> <Action>(MoveLineUp)
@@ -180,5 +137,6 @@ map <c-s-i> <Action>(ReformatCode)
 map <leader>d <Action>(Debug)
 map <c-z> <Action>(ToggleDistractionFreeMode)
 map <leader>e <Action>(EditSourceInNewWindow)
+
 
 
