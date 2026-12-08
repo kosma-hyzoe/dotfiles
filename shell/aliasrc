@@ -261,5 +261,3 @@ fe() {
     local f; f=$(fd -t f | fzf --query "$1") || return
     "${EDITOR:-vi}" "$f"
 }
-# TODO: other nvm supplier
-[ -s "$HOME/.nvm/nvm.sh" ] && "$HOME/.nvm/nvm.sh"  # This loads nvm
