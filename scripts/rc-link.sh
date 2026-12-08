@@ -21,6 +21,10 @@ if command -v vim >/dev/null; then
     ln -f vim/remaps.vim "$HOME/.vim"
     ln -f vim/plugins.vim "$HOME/.vim"
     ln -f vim/remaps.vim "$HOME/.remaps.vim"
+    ln -f vim/remaps.vim "$HOME/.remaps.vim"
+fi
+if command -v clion >/dev/null; then
+    ln -f vim/ideavimrc "$HOME/.ideavimrc"
 fi
 
 # lf
