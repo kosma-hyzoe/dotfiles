@@ -1,44 +1,47 @@
+"""""""""""""""""""""""""""""""" SETTINGS """"""""""""""""""""""""""""""""""""""
 " Indentation
-set tabstop=4
-set softtabstop=4
-set shiftwidth=4
-set expandtab
-set smartindent
 set breakindent
+set textwidth=80
 
 " Interface
-set colorcolumn=80,100
-set cursorline
+set colorcolumn=80,100,120
+set nocursorline
 set mouse=a
 set smartcase
+set nonumber
 set ignorecase
-set splitbelow
-set splitright
 set nowrap
 set scrolloff=5
-set conceallevel=0
-
-" Timing
-set updatetime=250
-set updatetime=350
 
 " Neovim defaults
-set nocompatible
 set autoindent
 set showcmd
-set autoread
-set backspace=indent,eol,start
-set belloff=all
-set encoding=utf-8
-set ruler
-set ttimeoutlen=50
 set hlsearch
 set incsearch
 set history=10000
-set formatoptions=tcqj
 
+"""""""""""""""""""""""""""""""""""" REMAPS """"""""""""""""""""""""""""""""""""
+" Quick replace
+nmap Q :%s//g<Left><Left>
 
-" scrolling
+" Perform dot commands over visual blocks
+vnoremap . :normal .<CR>
+
+" Indent
+vnoremap <s-tab> <<
+imap <s-tab> <c-d>
+
+" Split navigation
+map <C-h> <C-w>h
+map <C-j> <C-w>j
+map <C-k> <C-w>k
+map <C-l> <C-w>l
+
+" Move selection up/down
+vnoremap J :m '>+1<CR>gv=gv
+vnoremap K :m '<-2<CR>gv=gv
+
+" Center cursor while searching and scrolling
 nnoremap <C-d> <C-d>zz
 nnoremap <C-u> <C-u>zz
 nnoremap { {zz
@@ -46,7 +49,7 @@ nnoremap } }zz
 
 " Center cursor while searching
 nnoremap n nzzzv
-nnoremkap N Nzzzv
+nnoremap N Nzzzv
 
 " Center cursor while joining lines
 nnoremap J mzJ`z
@@ -61,6 +64,7 @@ vnoremap <c-x> "+d
 nnoremap <c-a> <Nop>
 map <c-a> ggVG
 
+" nnoremap <c-i> <c-v>
 nnoremap <c-e> ge
 
 " Leader remaps
@@ -70,7 +74,7 @@ nnoremap <leader>tn :set number!<CR>
 nnoremap <leader>tr :set relativenumber!<CR>
 nnoremap <leader>tw :set wrap!<CR>
 nnoremap <leader>ai z=
-nnoremap <leader>er :Ex<CR>
+nnoremap <leader>er :NERDTree<CR>
 nnoremap <leader>aw :set formatoptions+=t<CR>
 
 " Add run permissions on currently open file
@@ -80,10 +84,8 @@ nnoremap <leader>cx :!chmod +x %<CR>
 nnoremap <leader>di :w !diff % -<CR>
 
 " Close buffer
-nmap <leadset formatoptions+=ter>cb :bp<bar>sp<bar>bn<bar>bd<CR>
+nmap <leader>cb :bp<bar>sp<bar>bn<bar>bd<CR>
 
-" Exit terminal mode
-tmap <esc><esc> <c-\><c-n>
 
 " Change indent width, use tabs for t8
 nnoremap <leader>t2 :set tabstop=2 softtabstop=2 shiftwidth=2 expandtab<CR>
@@ -97,10 +99,10 @@ nnoremap <leader>nc :set formatoptions-=c formatoptions-=r formatoptions-=o<CR>
 nmap <leader>sw ysiw
 nmap <leader>sW ysiW
 
-" Toggle highlight off
-nnoremap <Esc> :nohlsearch<CR>
-
 " Neovim diff
+
+" Toggle highlight off
+nnoremap <leader>hl :nohl<CR>
 
 " Check file in shellcheck
 map <leader>sc :!clear && shellcheck -x %<CR>
@@ -108,7 +110,30 @@ map <leader>sc :!clear && shellcheck -x %<CR>
 " Source vimrc
 noremap <leader>sv :source $MYVIMRC<CR>
 
+Plug 'machakann/vim-highlightedyank'
+Plug 'tpope/vim-commentary'
+Plug 'tpope/vim-surround'
+set NERDTree
+set ideajoin
 
-" Hacks
-nmap u <Action>($Undo)
-nmap <C-r> <Action>($Redo)
+
+map <a-k> <Action>(MoveLineUp)
+map <a-j> <Action>(MoveLineDown)
+
+map \j <Action>(JoinLines)
+"" code diff
+nnoremap <a-s-h> <c-w>h
+nnoremap <a-s-l> <c-w>l
+nnoremap <a-s-j> <c-w>j
+nnoremap <a-s-k> <c-w>k
+
+"" editor navigation
+map <a--> <Action>(SplitHorizontally)
+map <a-\> <Action>(SplitVertically)
+sethandler <a-l> a:ide
+
+map <c-s-i> <Action>(ReformatCode)
+
+map <leader>d <Action>(Debug)
+map <c-z> <Action>(ToggleDistractionFreeMode)
+map <leader>e <Action>(EditSourceInNewWindow)
