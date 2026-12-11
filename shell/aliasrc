@@ -35,7 +35,7 @@ if installed bat; then
         gat="bat --style=changes" \
         aat="bat -A" less="cat" bfzf="fzf" \
         fzf='fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"'
-    export PAGER="bat --plain"
+    export PAGER="bat --theme ansi -style=plain"
     installed tldr && tlr() { tldr "$1" | bat --plain -l="md"; }
 fi
 bh() { "$@" --help 2>&1 | bathelp; }
