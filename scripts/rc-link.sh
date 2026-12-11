@@ -16,15 +16,19 @@ fi
 
 # vim
 if command -v vim >/dev/null; then
-    mkdir -p "$HOME/.vim"
-    ln -f vim/vimrc "$HOME/.vim"
-    ln -f vim/remaps.vim "$HOME/.vim"
-    ln -f vim/plugins.vim "$HOME/.vim"
-    ln -f vim/remaps.vim "$HOME/.remaps.vim"
-    ln -f vim/remaps.vim "$HOME/.remaps.vim"
+    rm -rf "$HOME/.vim"
+    ln -s "$(realpath vim)" "$HOME/.vim"
+fi
+if command -v nvim >/dev/null; then
+    mkdir -p config
+    rm -rf "$HOME/.config/nvim"
+    ln -s "$(realpath nvim)" "$HOME/.config/nvim"
 fi
 if command -v clion >/dev/null; then
-    ln -f vim/ideavimrc "$HOME/.ideavimrc"
+    ln -f intellij/ideavimrc "$HOME/.ideavimrc"
+fi
+if command -v code >/dev/null; then
+    ln -f vscode/vscodevimrc "$HOME/.vscodevimrc"
 fi
 
 # lf

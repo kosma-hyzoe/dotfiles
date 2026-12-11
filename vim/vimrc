@@ -1,37 +1,6 @@
 source ~/.vim/plugins.vim
 source ~/.vim/remaps.vim
-
-" Indentation
-set tabstop=4
-set softtabstop=4
-set shiftwidth=4
-set expandtab
-set smartindent
-set breakindent
-set textwidth=80
-
-" Interface
-set colorcolumn=81
-set nocursorline
-set mouse=a
-set smartcase
-set nonumber
-set ignorecase
-set splitbelow
-set splitright
-set nowrap
-set scrolloff=5
-set conceallevel=0
-
-" Spelling
-set wildmode=longest,list,full
-set spelllang=en_us
-set spell
-set spellsuggest=best,9
-
-" Timing
-set updatetime=250
-set updatetime=350
+source ~/.vim/opt.vim
 
 " Neovim defaults
 set nocompatible
@@ -49,26 +18,8 @@ set history=10000
 set formatoptions=tcqj
 
 " Theme
-" colorscheme industry
 let &t_SI = "\e[6 q"
 let &t_EI = "\e[2 q"
 hi Normal guibg=NONE ctermbg=none
 hi ColorColumn ctermbg=lightgrey guibg=lightgrey
 
-" Highlight bad spell as a grey underline, disable other suggests
-hi clear SpellBad
-hi clear SpellLocal
-hi clear SpellRare
-hi clear SpellCap
-hi SpellBad cterm=underline
-
-" Retain cursor position
-autocmd BufReadPost *
-     \ if line("'\"") > 0 && line("'\"") <= line("$") |
-     \   exe "normal! g`\"" |
-     \ endif
-
-" Delete all trailing white-space
-autocmd BufWritePre * let currPos = getpos(".")
-autocmd BufWritePre * %s/\s\+$//e
-autocmd BufWritePre * cal cursor(currPos[1], currPos[2])
