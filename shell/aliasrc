@@ -166,6 +166,7 @@ update_all() {
     sudo apt-get update
     sudo apt-get upgrade -y --allow-downgrades
     if installed cargo; then
+        rustup update
         echo -n -e "\n>CARGO\n"
         cargo install-update -a
     fi
