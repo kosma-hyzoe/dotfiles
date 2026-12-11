@@ -1,7 +1,7 @@
 """""""""""""""""""""""""""""""" SETTINGS """"""""""""""""""""""""""""""""""""""
 " Indentation
 set breakindent
-set textwidth=80
+set textwidth=120
 
 " Interface
 set colorcolumn=80,100,120
