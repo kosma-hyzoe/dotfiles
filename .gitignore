@@ -1,4 +1,3 @@
 .idea
-nvim/
 vim/plugged
 vim/autoload
